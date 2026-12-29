@@ -1,4 +1,4 @@
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router';
 import { Box, Link } from '@mui/material';
 import { EmptyState, Panel, StatusPill } from '@/components/ui';
 import { BookingsIcon } from '@/components/ui/icons';

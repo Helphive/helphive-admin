@@ -1,4 +1,4 @@
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router';
 import { Avatar, Box, Button, Link, Typography } from '@mui/material';
 import {
     DetailSkeleton,
@@ -335,7 +335,13 @@ function ProviderTab({ d, now }: { d: UserDetail; now: number }) {
                 title="Stripe"
                 actions={<StatusPill tone={stripe.tone}>{stripe.label}</StatusPill>}
             >
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                <Typography
+                    variant="body2"
+                    sx={{
+                        color: 'text.secondary',
+                        mb: 2,
+                    }}
+                >
                     {STRIPE_STATUS[p.stripe.status]?.explain ?? 'Unknown Stripe state.'}
                 </Typography>
                 <KeyValue

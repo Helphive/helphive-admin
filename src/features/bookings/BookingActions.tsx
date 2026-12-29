@@ -125,7 +125,13 @@ function ResolveDialog({ d, onClose }: { d: BookingDetail; onClose: () => void }
         >
             <DialogTitle id="resolve-title">Resolve {b.reference}?</DialogTitle>
             <DialogContent>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                <Typography
+                    variant="body2"
+                    sx={{
+                        color: 'text.secondary',
+                        mb: 2,
+                    }}
+                >
                     This booking is stuck in progress. Choose how it ended; the console first asks
                     the API what that does to the money, and nothing changes until you confirm.
                 </Typography>
@@ -186,7 +192,6 @@ function ResolveDialog({ d, onClose }: { d: BookingDetail; onClose: () => void }
                     fullWidth
                     required
                     disabled={busy}
-                    inputProps={{ maxLength: 1000 }}
                     error={tried && Boolean(reasonError)}
                     helperText={
                         tried && reasonError
@@ -194,6 +199,9 @@ function ResolveDialog({ d, onClose }: { d: BookingDetail; onClose: () => void }
                             : 'Recorded in the audit log with your name.'
                     }
                     sx={{ mt: 1.5 }}
+                    slotProps={{
+                        htmlInput: { maxLength: 1000 },
+                    }}
                 />
                 {preview && (
                     <Box

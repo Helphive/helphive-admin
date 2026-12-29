@@ -1,4 +1,4 @@
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router';
 import { Box, Button } from '@mui/material';
 import { DetailSkeleton, EmptyState, ErrorState, KeyValue, Panel } from '@/components/ui';
 import { DetailLayout, JsonView } from '@/components/detail';

@@ -7,9 +7,13 @@ export function LogoMark({ size = 26 }: { size?: number }) {
             component="img"
             src="/logo-mark.png"
             alt=""
-            width={size}
-            height={size}
-            sx={{ display: 'block', flex: 'none', objectFit: 'contain' }}
+            sx={{
+                width: size,
+                height: size,
+                display: 'block',
+                flex: 'none',
+                objectFit: 'contain',
+            }}
         />
     );
 }

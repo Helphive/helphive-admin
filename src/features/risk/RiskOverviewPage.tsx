@@ -1,4 +1,4 @@
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router';
 import { Box, Link } from '@mui/material';
 import { BarChart, TimeSeriesChart } from '@/components/charts';
 import { KpiRow, KpiTile, SelectFilter } from '@/components/data';

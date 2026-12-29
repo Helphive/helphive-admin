@@ -1,5 +1,6 @@
 export {
     default as DataTable,
+    type ColumnDef,
     type DataTableProps,
     type DataTablePagination,
     type Density,

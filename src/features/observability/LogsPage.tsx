@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import {
     Alert as MuiAlert,
     Box,
@@ -269,28 +269,34 @@ export default function LogsPage() {
                         <TextField
                             size="small"
                             placeholder="Request id"
-                            inputProps={{ 'aria-label': 'Request id' }}
                             value={f.requestId}
                             onChange={(e) => set({ requestId: e.target.value.trim() })}
                             sx={{ width: { xs: '100%', sm: 300 } }}
+                            slotProps={{
+                                htmlInput: { 'aria-label': 'Request id' },
+                            }}
                         />
                         <TextField
                             size="small"
                             placeholder="Route, e.g. /admin/users/:id"
-                            inputProps={{ 'aria-label': 'Route' }}
                             value={f.route}
                             onChange={(e) => set({ route: e.target.value.trim() })}
                             sx={{ width: { xs: '100%', sm: 230 } }}
+                            slotProps={{
+                                htmlInput: { 'aria-label': 'Route' },
+                            }}
                         />
                         <TextField
                             size="small"
                             placeholder="User or admin id"
-                            inputProps={{ 'aria-label': 'User or admin id' }}
                             value={f.userId}
                             error={!userIdValid}
                             title={userIdValid ? undefined : 'A 24-character id'}
                             onChange={(e) => set({ userId: e.target.value.trim() })}
                             sx={{ width: { xs: '100%', sm: 230 } }}
+                            slotProps={{
+                                htmlInput: { 'aria-label': 'User or admin id' },
+                            }}
                         />
                     </FilterBar>
                 </Box>
@@ -354,7 +360,12 @@ export default function LogsPage() {
                                 alignItems: 'center',
                             }}
                         >
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography
+                                variant="body2"
+                                sx={{
+                                    color: 'text.secondary',
+                                }}
+                            >
                                 {data.entries.length} entries{pageToken ? ' (older page)' : ''}
                             </Typography>
                             <Stack direction="row" spacing={1}>

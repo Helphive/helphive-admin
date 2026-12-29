@@ -73,8 +73,11 @@ export default function EmptyState({
             {description && (
                 <Typography
                     variant="body2"
-                    color="text.secondary"
-                    sx={{ mt: 0.5, maxWidth: '46ch' }}
+                    sx={{
+                        color: 'text.secondary',
+                        mt: 0.5,
+                        maxWidth: '46ch',
+                    }}
                 >
                     {description}
                 </Typography>

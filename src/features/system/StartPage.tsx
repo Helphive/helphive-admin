@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router';
 import { NAV_ITEMS } from '@/app/navigation';
 import { NoAccess } from '@/features/auth/RequirePermission';
 import { useSession } from '@/features/auth/useSession';

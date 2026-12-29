@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Box, Link } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import {
     DISPLAY_STATUS,
     PAYMENT_STATUS,

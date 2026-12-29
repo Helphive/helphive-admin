@@ -1,6 +1,6 @@
 // Small pieces shared by the finance, support and platform pages.
 import type { ReactNode } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Alert, Box, Link } from '@mui/material';
 import { ExternalLinkIcon } from '@/components/ui/icons';
 import { mailtoHref } from '@/lib/safeUrl';

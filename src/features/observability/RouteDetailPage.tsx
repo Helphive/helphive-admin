@@ -1,4 +1,4 @@
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Box, Button } from '@mui/material';
 import { DonutChart } from '@/components/charts';
 import { KpiRow, KpiTile } from '@/components/data';

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Box, Button, MenuItem, TextField } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import { DataTable, FilterBar, SearchField, SelectFilter } from '@/components/data';
 import { EmptyState, PageHeader, StatusPill } from '@/components/ui';
 import { AddIcon, ListsIcon } from '@/components/ui/icons';

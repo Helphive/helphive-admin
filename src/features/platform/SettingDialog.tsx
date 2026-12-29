@@ -120,12 +120,14 @@ export default function SettingDialog({
                     fullWidth
                     autoFocus
                     helperText={`Default ${formatSettingValue(setting, setting.default)}. Allowed ${setting.min ?? '…'} to ${setting.max ?? '…'}.`}
-                    InputProps={{
-                        endAdornment: setting.unit ? (
-                            <InputAdornment position="end">
-                                {UNIT_LABEL[setting.unit] ?? setting.unit}
-                            </InputAdornment>
-                        ) : undefined,
+                    slotProps={{
+                        input: {
+                            endAdornment: setting.unit ? (
+                                <InputAdornment position="end">
+                                    {UNIT_LABEL[setting.unit] ?? setting.unit}
+                                </InputAdornment>
+                            ) : undefined,
+                        },
                     }}
                 />
             )}
@@ -173,7 +175,9 @@ function ServicesEditor({
                             onChange={(e) => set(s.id, { name: e.target.value })}
                             size="small"
                             sx={{ flex: '1 1 200px' }}
-                            inputProps={{ maxLength: 60 }}
+                            slotProps={{
+                                htmlInput: { maxLength: 60 },
+                            }}
                         />
                         <FormControlLabel
                             control={
@@ -191,7 +195,9 @@ function ServicesEditor({
                         onChange={(e) => set(s.id, { description: e.target.value })}
                         size="small"
                         multiline
-                        inputProps={{ maxLength: 300 }}
+                        slotProps={{
+                            htmlInput: { maxLength: 300 },
+                        }}
                     />
                 </Box>
             ))}
@@ -251,9 +257,11 @@ export function AnnouncementEditor({
                 onChange={(e) => set({ text: e.target.value })}
                 multiline
                 minRows={2}
-                inputProps={{ maxLength: 280 }}
                 helperText={`${value.text.length} of 280 characters. Plain text; no links.`}
                 autoFocus
+                slotProps={{
+                    htmlInput: { maxLength: 280 },
+                }}
             />
             <Box
                 sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' } }}
@@ -284,14 +292,18 @@ export function AnnouncementEditor({
                     label="Starts (empty: now)"
                     value={toLocalInput(value.startsAt)}
                     onChange={(e) => set({ startsAt: fromLocalInput(e.target.value) })}
-                    InputLabelProps={{ shrink: true }}
+                    slotProps={{
+                        inputLabel: { shrink: true },
+                    }}
                 />
                 <TextField
                     type="datetime-local"
                     label="Ends (empty: until removed)"
                     value={toLocalInput(value.endsAt)}
                     onChange={(e) => set({ endsAt: fromLocalInput(e.target.value) })}
-                    InputLabelProps={{ shrink: true }}
+                    slotProps={{
+                        inputLabel: { shrink: true },
+                    }}
                 />
             </Box>
             <Box>

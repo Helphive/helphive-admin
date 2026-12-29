@@ -1,4 +1,4 @@
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Box, Link, Skeleton } from '@mui/material';
 import { EmptyState, ErrorState, Panel, StatusPill } from '@/components/ui';
 import { AuditIcon, ChevronRightIcon } from '@/components/ui/icons';

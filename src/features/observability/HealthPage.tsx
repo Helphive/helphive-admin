@@ -1,4 +1,4 @@
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Box, Button, Link, Stack, Tooltip, Typography } from '@mui/material';
 import { PageHeader, PageSkeleton, Panel, StatusPill, type Tone } from '@/components/ui';
 import { RefreshIcon } from '@/components/ui/icons';
@@ -201,7 +201,13 @@ function Verdict({ o }: { o: Overview }) {
                     ))}
                 </Box>
             )}
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+            <Typography
+                variant="body2"
+                sx={{
+                    color: 'text.secondary',
+                    mt: 1.5,
+                }}
+            >
                 {r.requests
                     ? `Last 15 minutes: ${formatPerMinute(r.perMinute)}, ${formatRate(r.errorRate)} server errors, p95 ${formatMs(r.p95)}. `
                     : 'No requests in the last 15 minutes. '}
@@ -325,8 +331,10 @@ export default function HealthPage() {
                                                         </Typography>
                                                         <Typography
                                                             variant="body2"
-                                                            color="text.secondary"
                                                             noWrap
+                                                            sx={{
+                                                                color: 'text.secondary',
+                                                            }}
                                                         >
                                                             {PLATFORM_LABEL[g.platform] ??
                                                                 g.platform}
@@ -388,7 +396,9 @@ export default function HealthPage() {
                                                         </Typography>
                                                         <Typography
                                                             variant="body2"
-                                                            color="text.secondary"
+                                                            sx={{
+                                                                color: 'text.secondary',
+                                                            }}
                                                         >
                                                             Since {formatAgo(a.firedAt, now)}
                                                         </Typography>
@@ -405,8 +415,10 @@ export default function HealthPage() {
                                 ) : (
                                     <Typography
                                         variant="body2"
-                                        color="text.secondary"
-                                        sx={{ p: 2.5 }}
+                                        sx={{
+                                            color: 'text.secondary',
+                                            p: 2.5,
+                                        }}
                                     >
                                         No alert is firing.
                                     </Typography>
@@ -434,9 +446,11 @@ export default function HealthPage() {
                                                 {d.error && (
                                                     <Typography
                                                         variant="body2"
-                                                        color="text.secondary"
                                                         noWrap
                                                         title={d.error}
+                                                        sx={{
+                                                            color: 'text.secondary',
+                                                        }}
                                                     >
                                                         {d.error}
                                                     </Typography>
@@ -444,8 +458,10 @@ export default function HealthPage() {
                                             </Box>
                                             <Typography
                                                 variant="body2"
-                                                color="text.secondary"
-                                                sx={{ fontVariantNumeric: 'tabular-nums' }}
+                                                sx={{
+                                                    color: 'text.secondary',
+                                                    fontVariantNumeric: 'tabular-nums',
+                                                }}
                                             >
                                                 {d.latencyMs != null ? formatMs(d.latencyMs) : ''}
                                             </Typography>
@@ -491,8 +507,11 @@ export default function HealthPage() {
                                                 <Mono>{w.type}</Mono>
                                                 <Typography
                                                     variant="body2"
-                                                    color="text.secondary"
-                                                    sx={{ ml: 'auto', whiteSpace: 'nowrap' }}
+                                                    sx={{
+                                                        color: 'text.secondary',
+                                                        ml: 'auto',
+                                                        whiteSpace: 'nowrap',
+                                                    }}
                                                 >
                                                     {formatAgo(w.receivedAt, now)}
                                                 </Typography>
@@ -528,8 +547,11 @@ export default function HealthPage() {
                                                 <Mono>{t.task}</Mono>
                                                 <Typography
                                                     variant="body2"
-                                                    color="text.secondary"
-                                                    sx={{ ml: 'auto', whiteSpace: 'nowrap' }}
+                                                    sx={{
+                                                        color: 'text.secondary',
+                                                        ml: 'auto',
+                                                        whiteSpace: 'nowrap',
+                                                    }}
                                                 >
                                                     {formatAgo(t.receivedAt, now)}
                                                 </Typography>

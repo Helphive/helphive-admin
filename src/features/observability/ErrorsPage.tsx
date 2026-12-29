@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Box, Button, Tab, Tabs, Typography } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import { DataTable, FilterBar, SearchField, SelectFilter } from '@/components/data';
 import { EmptyState, PageHeader, StatusPill } from '@/components/ui';
 import { ErrorsIcon, SearchIcon } from '@/components/ui/icons';
@@ -282,7 +282,13 @@ export default function ErrorsPage() {
                             icon={<ErrorsIcon />}
                             title={client ? 'No app errors reported' : 'No unresolved API errors'}
                             description={
-                                <Typography variant="body2" color="text.secondary" component="span">
+                                <Typography
+                                    variant="body2"
+                                    component="span"
+                                    sx={{
+                                        color: 'text.secondary',
+                                    }}
+                                >
                                     {client
                                         ? 'Errors from the web app, the mobile app and this console show here once their reporters send them.'
                                         : 'Server errors and unhandled exceptions are grouped here as they happen.'}

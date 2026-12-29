@@ -16,7 +16,14 @@ export default function ForcedPasswordChange() {
             <Typography variant="h4" component="h1">
                 Choose your password
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 2 }}>
+            <Typography
+                variant="body2"
+                sx={{
+                    color: 'text.secondary',
+                    mt: 0.5,
+                    mb: 2,
+                }}
+            >
                 {admin?.email
                     ? `You signed in as ${admin.email} with a one-time password.`
                     : 'You signed in with a one-time password.'}{' '}

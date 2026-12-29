@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router';
 import { Box, Link } from '@mui/material';
 import { EmptyState, Panel } from '@/components/ui';
 import { EarningsIcon, PayoutsIcon } from '@/components/ui/icons';

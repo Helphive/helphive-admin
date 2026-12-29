@@ -1,4 +1,4 @@
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router';
 import { Box, Link, Stack, Typography } from '@mui/material';
 import { KpiRow, KpiTile } from '@/components/data';
 import { DetailSkeleton, PageHeader, Panel, StatusPill } from '@/components/ui';
@@ -113,7 +113,13 @@ export default function ReleaseDetailPage() {
                         ))}
                     </Box>
                 ) : (
-                    <Typography variant="body2" color="text.secondary" sx={{ p: 2.5 }}>
+                    <Typography
+                        variant="body2"
+                        sx={{
+                            color: 'text.secondary',
+                            p: 2.5,
+                        }}
+                    >
                         No error appeared for the first time in this release.
                     </Typography>
                 )}

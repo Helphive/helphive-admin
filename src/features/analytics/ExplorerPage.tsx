@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router';
 import {
     Box,
     Button,
@@ -160,10 +160,12 @@ function SaveDialog({
                         label="Name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        inputProps={{ maxLength: 80 }}
                         autoFocus
                         required
                         helperText="For example: Weekly paid value by service"
+                        slotProps={{
+                            htmlInput: { maxLength: 80 },
+                        }}
                     />
                     <FormControlLabel
                         control={
@@ -365,10 +367,12 @@ function SavedViews({ onOpen }: { onOpen: (v: SavedView) => void }) {
                             label="Name"
                             value={newName}
                             onChange={(e) => setNewName(e.target.value)}
-                            inputProps={{ maxLength: 80 }}
                             fullWidth
                             autoFocus
                             sx={{ mt: 1 }}
+                            slotProps={{
+                                htmlInput: { maxLength: 80 },
+                            }}
                         />
                     </DialogContent>
                     <DialogActions>

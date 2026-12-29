@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Alert, Box, MenuItem, TextField, Typography } from '@mui/material';
 import {
     ConfirmDialog,
@@ -286,7 +286,9 @@ export default function CaseDetailPage() {
                                 multiline
                                 minRows={2}
                                 disabled={!manage.allowed}
-                                inputProps={{ maxLength: 5000 }}
+                                slotProps={{
+                                    htmlInput: { maxLength: 5000 },
+                                }}
                             />
                             <Box>
                                 <GatedButton
@@ -567,7 +569,9 @@ export default function CaseDetailPage() {
                         label="Subject"
                         value={msg.subject}
                         onChange={(e) => setMsg({ ...msg, subject: e.target.value })}
-                        inputProps={{ maxLength: 150 }}
+                        slotProps={{
+                            htmlInput: { maxLength: 150 },
+                        }}
                     />
                     <TextField
                         label="Message"
@@ -575,7 +579,9 @@ export default function CaseDetailPage() {
                         onChange={(e) => setMsg({ ...msg, body: e.target.value })}
                         multiline
                         minRows={5}
-                        inputProps={{ maxLength: 5000 }}
+                        slotProps={{
+                            htmlInput: { maxLength: 5000 },
+                        }}
                     />
                 </FormDialog>
             )}
@@ -633,7 +639,9 @@ export default function CaseDetailPage() {
                         onChange={(e) => setAct({ ...act, summary: e.target.value })}
                         multiline
                         minRows={2}
-                        inputProps={{ maxLength: 1000 }}
+                        slotProps={{
+                            htmlInput: { maxLength: 1000 },
+                        }}
                     />
                 </FormDialog>
             )}
@@ -668,7 +676,9 @@ export default function CaseDetailPage() {
                         onChange={(e) => setRes({ ...res, summary: e.target.value })}
                         multiline
                         minRows={3}
-                        inputProps={{ maxLength: 2000 }}
+                        slotProps={{
+                            htmlInput: { maxLength: 2000 },
+                        }}
                     />
                 </FormDialog>
             )}

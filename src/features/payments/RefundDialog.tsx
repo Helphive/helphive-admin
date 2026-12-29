@@ -231,13 +231,15 @@ export default function RefundDialog({
                     fullWidth
                     required
                     disabled={busy}
-                    inputProps={{ maxLength: 1000 }}
                     error={tried && Boolean(reasonError)}
                     helperText={
                         tried && reasonError
                             ? reasonError
                             : 'Recorded in the audit log with your name. The customer does not see it.'
                     }
+                    slotProps={{
+                        htmlInput: { maxLength: 1000 },
+                    }}
                 />
                 {!locked && amount > 0 && !amountError && (
                     <Box

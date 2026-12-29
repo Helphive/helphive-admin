@@ -1,6 +1,6 @@
 // The scheme boot script, injected into <head> by vite.config.ts so the first paint already has the right
 // scheme (no flash of light before React starts). No DOM types here: vite.config.ts imports this file.
-import { palettes } from './tokens';
+import { palettes } from './tokens.ts';
 
 export const SCHEME_STORAGE_KEY = 'hh-color-scheme';
 export const DARK_QUERY = '(prefers-color-scheme: dark)';

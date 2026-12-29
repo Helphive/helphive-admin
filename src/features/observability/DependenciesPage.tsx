@@ -100,7 +100,12 @@ export default function DependenciesPage() {
             ) : (
                 <Stack spacing={2}>
                     {current.data && (
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography
+                            variant="body2"
+                            sx={{
+                                color: 'text.secondary',
+                            }}
+                        >
                             Status checked {formatAgo(current.data.checkedAt, now)}.
                         </Typography>
                     )}
@@ -135,8 +140,10 @@ export default function DependenciesPage() {
                                         </Stack>
                                         <Typography
                                             variant="body2"
-                                            color="text.secondary"
-                                            sx={{ mt: 0.25 }}
+                                            sx={{
+                                                color: 'text.secondary',
+                                                mt: 0.25,
+                                            }}
                                         >
                                             {d?.status === 'unconfigured'
                                                 ? 'Not set up on this server'
@@ -167,7 +174,12 @@ export default function DependenciesPage() {
                                                 bucketMs={history.data!.bucketMs}
                                             />
                                         ) : (
-                                            <Typography variant="body2" color="text.secondary">
+                                            <Typography
+                                                variant="body2"
+                                                sx={{
+                                                    color: 'text.secondary',
+                                                }}
+                                            >
                                                 {h.configured
                                                     ? 'No checks recorded in this range yet. The API records one every 5 minutes once deployed.'
                                                     : 'Not checked: not set up on this server.'}
@@ -176,8 +188,10 @@ export default function DependenciesPage() {
                                         {h.lastProblem && (
                                             <Typography
                                                 variant="body2"
-                                                color="text.secondary"
-                                                sx={{ mt: 0.75 }}
+                                                sx={{
+                                                    color: 'text.secondary',
+                                                    mt: 0.75,
+                                                }}
                                             >
                                                 Last problem {formatAgo(h.lastProblem.at, now)}:{' '}
                                                 {h.lastProblem.error ?? h.lastProblem.status}
@@ -194,7 +208,12 @@ export default function DependenciesPage() {
                                         >
                                             {h.uptime == null ? '—' : `${h.uptime}%`}
                                         </Typography>
-                                        <Typography variant="body2" color="text.secondary">
+                                        <Typography
+                                            variant="body2"
+                                            sx={{
+                                                color: 'text.secondary',
+                                            }}
+                                        >
                                             uptime, {h.checks} checks
                                         </Typography>
                                     </Box>

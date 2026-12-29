@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { Box, Button, Typography } from '@mui/material';
 import {
     DetailSkeleton,

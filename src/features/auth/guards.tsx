@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useEffect, useState, type ReactNode } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router';
 import { Box } from '@mui/material';
 import { useAppDispatch, useAppSelector, type AppDispatch } from '@/app/store';
 import { AppSkeleton, ErrorState } from '@/components/ui';

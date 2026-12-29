@@ -1,5 +1,5 @@
 import { Suspense, useMemo, useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Alert, Box, Button, CircularProgress, Link, Skeleton, Typography } from '@mui/material';
 import { ErrorBoundary, ErrorState, PageHeader, Panel, StatusPill } from '@/components/ui';
 import { FilterBar, SelectFilter } from '@/components/data';
@@ -202,7 +202,13 @@ export default function LivePage() {
                 subtitle="Providers online now, and bookings in progress or starting soon. Areas are approximate on purpose."
                 actions={
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                        <Typography variant="body2" color="text.secondary" aria-live="polite">
+                        <Typography
+                            variant="body2"
+                            aria-live="polite"
+                            sx={{
+                                color: 'text.secondary',
+                            }}
+                        >
                             {data
                                 ? `Updated ${formatAgo(data.generatedAt, now)}, every 30 s`
                                 : 'Loading'}

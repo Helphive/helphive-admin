@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Box } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import { DataTable } from '@/components/data';
 import { EmptyState, PageHeader, StatusPill } from '@/components/ui';
 import { ReleasesIcon } from '@/components/ui/icons';

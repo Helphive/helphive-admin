@@ -1,5 +1,5 @@
 import { lazy, type ReactNode } from 'react';
-import { createBrowserRouter, Outlet } from 'react-router-dom';
+import { createBrowserRouter, Outlet } from 'react-router';
 import { GuestOnly, RequireAuth } from '@/features/auth/guards';
 import RequirePermission from '@/features/auth/RequirePermission';
 import type { Permission } from '@/features/auth/permissions';

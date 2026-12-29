@@ -1,4 +1,4 @@
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router';
 import { Link, Stack, Typography } from '@mui/material';
 import { DetailLayout, Timeline } from '@/components/detail';
 import { DetailSkeleton, KeyValue, Panel, StatusPill } from '@/components/ui';
@@ -106,7 +106,13 @@ export default function AlertDetailPage() {
                 <Panel title="Why it fired">
                     <Typography variant="body1">{a.summary}</Typography>
                     {a.status !== 'resolved' && (
-                        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                        <Typography
+                            variant="body2"
+                            sx={{
+                                color: 'text.secondary',
+                                mt: 1,
+                            }}
+                        >
                             It resolves by itself when the condition clears. Acknowledging tells
                             other admins someone is on it.
                         </Typography>

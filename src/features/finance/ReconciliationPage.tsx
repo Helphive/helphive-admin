@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import dayjs from 'dayjs';
 import { Alert, Box, Skeleton, Typography } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import { EmptyState, ErrorState, KeyValue, PageHeader, Panel, StatusPill } from '@/components/ui';
 import { ReconcileIcon } from '@/components/ui/icons';
 import {
