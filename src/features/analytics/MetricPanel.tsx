@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Box, Button, Link, Skeleton } from '@mui/material';
 import { EmptyState, ErrorBoundary, ErrorState, Panel } from '@/components/ui';
 import { TimeSeriesChart } from '@/components/charts';

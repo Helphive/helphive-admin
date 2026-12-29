@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Box, type SxProps, type Theme } from '@mui/material';
 import { SortAscIcon, SortDescIcon } from '@/components/ui/icons';
 import { srOnly } from '@/components/ui';
@@ -94,11 +94,14 @@ export function Sparkline({
     return (
         <Box
             component="svg"
-            width={width}
-            height={height}
             viewBox={`0 0 ${width} ${height}`}
             aria-hidden="true"
-            sx={{ display: 'block', overflow: 'visible' }}
+            sx={{
+                width: width,
+                height: height,
+                display: 'block',
+                overflow: 'visible',
+            }}
         >
             <path
                 d={d}

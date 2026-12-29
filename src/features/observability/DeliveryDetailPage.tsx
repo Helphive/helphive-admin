@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router';
 import { Alert as MuiAlert, Box, Link, Stack, TextField, Typography } from '@mui/material';
 import { DetailLayout, Timeline } from '@/components/detail';
 import { ConfirmDialog, DetailSkeleton, KeyValue, Panel, StatusPill } from '@/components/ui';
@@ -74,7 +74,9 @@ function ReplayAction({
                     multiline
                     minRows={2}
                     sx={{ mt: 2 }}
-                    inputProps={{ maxLength: 1000 }}
+                    slotProps={{
+                        htmlInput: { maxLength: 1000 },
+                    }}
                 />
                 {error && (
                     <MuiAlert severity="error" sx={{ mt: 2 }}>

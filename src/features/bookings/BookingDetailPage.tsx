@@ -1,4 +1,4 @@
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router';
 import { Box, Button, Link, Typography } from '@mui/material';
 import {
     DetailSkeleton,
@@ -499,7 +499,12 @@ export default function BookingDetailPage() {
                             {d.timeline.length ? (
                                 <Timeline items={timelineItems(d)} label="Booking timeline" />
                             ) : (
-                                <Typography variant="body2" color="text.secondary">
+                                <Typography
+                                    variant="body2"
+                                    sx={{
+                                        color: 'text.secondary',
+                                    }}
+                                >
                                     Nothing recorded.
                                 </Typography>
                             )}

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Box, Button, Tab, Tabs } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import { Count, EmptyState, PageHeader } from '@/components/ui';
 import { ApplicationsIcon, CopyTextIcon, SearchIcon } from '@/components/ui/icons';
 import {

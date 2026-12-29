@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router';
 import { Box, MenuItem, Select, TextField } from '@mui/material';
 import { color, font, hairline, radius } from '@/theme/tokens';
 import {
@@ -143,8 +143,10 @@ export default function AnalysisBar() {
                             size="small"
                             value={state.from}
                             onChange={(e) => set({ from: e.target.value })}
-                            inputProps={{ 'aria-label': 'From', max: state.to || undefined }}
                             sx={{ width: 150 }}
+                            slotProps={{
+                                htmlInput: { 'aria-label': 'From', max: state.to || undefined },
+                            }}
                         />
                         <span>to</span>
                         <TextField
@@ -152,8 +154,10 @@ export default function AnalysisBar() {
                             size="small"
                             value={state.to}
                             onChange={(e) => set({ to: e.target.value })}
-                            inputProps={{ 'aria-label': 'To', min: state.from || undefined }}
                             sx={{ width: 150 }}
+                            slotProps={{
+                                htmlInput: { 'aria-label': 'To', min: state.from || undefined },
+                            }}
                         />
                     </Box>
                 )}

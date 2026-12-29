@@ -155,9 +155,11 @@ export default function CreateAdminDialog({ onClose }: { onClose: () => void }) 
                                     autoFocus
                                     fullWidth
                                     required
-                                    inputProps={{ maxLength: 50 }}
                                     error={tried && Boolean(errors.firstName)}
                                     helperText={tried ? errors.firstName : undefined}
+                                    slotProps={{
+                                        htmlInput: { maxLength: 50 },
+                                    }}
                                 />
                                 <TextField
                                     label="Last name"
@@ -165,9 +167,11 @@ export default function CreateAdminDialog({ onClose }: { onClose: () => void }) 
                                     onChange={(e) => setLastName(e.target.value)}
                                     fullWidth
                                     required
-                                    inputProps={{ maxLength: 50 }}
                                     error={tried && Boolean(errors.lastName)}
                                     helperText={tried ? errors.lastName : undefined}
+                                    slotProps={{
+                                        htmlInput: { maxLength: 50 },
+                                    }}
                                 />
                             </Stack>
                             <TextField

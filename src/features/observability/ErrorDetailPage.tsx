@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router';
 import { Box, Link, Stack, Typography } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import { TimeSeriesChart } from '@/components/charts';
 import { DataTable } from '@/components/data';
 import { DetailLayout } from '@/components/detail';
@@ -195,7 +195,12 @@ export default function ErrorDetailPage() {
                             onRowActivate={(o) => setSelected(o.id)}
                             pagination={{ mode: 'client', pageSize: 25 }}
                             toolbar={
-                                <Typography variant="body2" color="text.secondary">
+                                <Typography
+                                    variant="body2"
+                                    sx={{
+                                        color: 'text.secondary',
+                                    }}
+                                >
                                     Sampled: the first of each minute. Open one to see its stack on
                                     the overview.
                                 </Typography>
@@ -231,7 +236,12 @@ export default function ErrorDetailPage() {
                                     ))}
                                 </Box>
                             ) : (
-                                <Typography variant="body2" color="text.secondary">
+                                <Typography
+                                    variant="body2"
+                                    sx={{
+                                        color: 'text.secondary',
+                                    }}
+                                >
                                     Nobody signed in has met it: it happened to visitors, background
                                     work or the server itself.
                                 </Typography>
@@ -310,8 +320,12 @@ export default function ErrorDetailPage() {
                     />
                     <Typography
                         variant="body2"
-                        color="text.secondary"
-                        sx={{ mt: 1.5, borderTop: `1px solid ${color.line}`, pt: 1.5 }}
+                        sx={{
+                            color: 'text.secondary',
+                            mt: 1.5,
+                            borderTop: `1px solid ${color.line}`,
+                            pt: 1.5,
+                        }}
                     >
                         A resolved error reopens by itself if it happens again in a newer release.
                     </Typography>

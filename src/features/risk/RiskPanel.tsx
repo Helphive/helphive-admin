@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Box, Link, Skeleton } from '@mui/material';
 import { ErrorState, Panel, StatusPill } from '@/components/ui';
 import GatedButton from '@/features/auth/GatedButton';

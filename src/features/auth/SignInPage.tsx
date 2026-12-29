@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router';
 import { postSignInPath } from './postSignInPath';
 import {
     Alert,
@@ -155,7 +155,14 @@ function TwoStepForm({
             <Typography id="two-step-title" variant="h4" component="h1">
                 Two-step sign-in
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 2.5 }}>
+            <Typography
+                variant="body2"
+                sx={{
+                    color: 'text.secondary',
+                    mt: 0.5,
+                    mb: 2.5,
+                }}
+            >
                 {method === 'totp'
                     ? 'Enter the six-digit code from your authenticator app.'
                     : 'Enter one of the recovery codes you saved when you turned on two-step sign-in. Each code works once.'}
@@ -281,7 +288,12 @@ function DemoOffer({ busy, onSignIn }: { busy: boolean; onSignIn: () => void }) 
                 <Typography variant="subtitle2" component="h2">
                     Looking around?
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                    variant="body2"
+                    sx={{
+                        color: 'text.secondary',
+                    }}
+                >
                     The demo admin is read-only and hides personal details.
                 </Typography>
             </Box>
@@ -371,7 +383,14 @@ export default function SignInPage() {
                 <Typography id="sign-in-title" variant="h4" component="h1">
                     Sign in
                 </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 2.5 }}>
+                <Typography
+                    variant="body2"
+                    sx={{
+                        color: 'text.secondary',
+                        mt: 0.5,
+                        mb: 2.5,
+                    }}
+                >
                     Use your HelpHive admin account.
                 </Typography>
 

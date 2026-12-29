@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import {
     Alert as MuiAlert,
     Autocomplete,
@@ -153,7 +153,12 @@ function Preview({ form }: { form: Form }) {
                     {getErrorMessage(q.error, 'The preview could not run with these values.')}
                 </Typography>
             ) : !q.data ? (
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                    variant="body2"
+                    sx={{
+                        color: 'text.secondary',
+                    }}
+                >
                     Working it out…
                 </Typography>
             ) : (
@@ -172,13 +177,25 @@ function Preview({ form }: { form: Form }) {
                               ? 'Once'
                               : `${q.data.wouldHaveFired} times`}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
+                    <Typography
+                        variant="body2"
+                        sx={{
+                            color: 'text.secondary',
+                            mt: 0.75,
+                        }}
+                    >
                         {q.data.hasData
                             ? `Its condition held for ${q.data.firingMinutes} of ${q.data.evaluatedMinutes} minutes.${q.data.lastFiredAt ? ` Last at ${formatDateTime(q.data.lastFiredAt)}.` : ''}`
                             : 'There is no recorded data in this range yet, so the preview cannot tell. It fills in once the API has been running with this version.'}
                     </Typography>
                     {q.data.note && (
-                        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
+                        <Typography
+                            variant="body2"
+                            sx={{
+                                color: 'text.secondary',
+                                mt: 0.75,
+                            }}
+                        >
                             {q.data.note}
                         </Typography>
                     )}
@@ -303,7 +320,9 @@ export default function RuleEditorPage() {
                                 fieldError('name') ??
                                 'What the alert is called in the inbox and in emails.'
                             }
-                            inputProps={{ maxLength: 100 }}
+                            slotProps={{
+                                htmlInput: { maxLength: 100 },
+                            }}
                         />
                         <TextField
                             select

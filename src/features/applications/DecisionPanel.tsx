@@ -144,7 +144,9 @@ function DecisionDialog({
                                 onChange={(e) => setCustom(e.target.value)}
                                 required
                                 autoFocus
-                                inputProps={{ maxLength: 200 }}
+                                slotProps={{
+                                    htmlInput: { maxLength: 200 },
+                                }}
                             />
                         )}
                         <TextField
@@ -153,8 +155,10 @@ function DecisionDialog({
                             onChange={(e) => setDetails(e.target.value)}
                             multiline
                             minRows={2}
-                            inputProps={{ maxLength: 400 }}
                             helperText="For example, which document to send again."
+                            slotProps={{
+                                htmlInput: { maxLength: 400 },
+                            }}
                         />
                         <Box
                             sx={{
@@ -239,7 +243,13 @@ export default function DecisionPanel({
         <Panel title="Decision">
             {pending ? (
                 <>
-                    <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                    <Typography
+                        variant="body2"
+                        sx={{
+                            color: 'text.secondary',
+                            mb: 2,
+                        }}
+                    >
                         Check the photo, ID, DBS certificate and CV before deciding. The applicant
                         is told either way.
                     </Typography>
@@ -279,7 +289,12 @@ export default function DecisionPanel({
                             {decidedAt ? ` on ${formatDateTime(decidedAt)}` : ''}.
                         </Typography>
                     ) : (
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography
+                            variant="body2"
+                            sx={{
+                                color: 'text.secondary',
+                            }}
+                        >
                             Decided before the console recorded reviewers, so who decided and when
                             is not known.
                         </Typography>

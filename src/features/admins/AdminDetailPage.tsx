@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router';
 import { Alert, Avatar, Box, Button, Typography } from '@mui/material';
 import { DetailSkeleton, EmptyState, ErrorState, KeyValue, Panel } from '@/components/ui';
 import { DetailLayout, DiffView, JsonView } from '@/components/detail';
@@ -363,8 +363,10 @@ export default function AdminDetailPage() {
                                 {admin.roleIsLegacy && (
                                     <Typography
                                         variant="body2"
-                                        color="text.secondary"
-                                        sx={{ mt: 2 }}
+                                        sx={{
+                                            color: 'text.secondary',
+                                            mt: 2,
+                                        }}
                                     >
                                         This admin was created before roles existed, so the role is
                                         read from the older super admin flag. Changing it stores the

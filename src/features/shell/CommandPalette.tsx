@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Box, Dialog, InputBase, Typography } from '@mui/material';
 import { NAV_ITEMS } from '@/app/navigation';
 import { useApplicationCommands } from '@/features/applications/commands';
@@ -202,7 +202,12 @@ function Palette({ onClose }: { onClose: () => void }) {
                         role="presentation"
                         sx={{ px: 1.5, py: 4, textAlign: 'center' }}
                     >
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography
+                            variant="body2"
+                            sx={{
+                                color: 'text.secondary',
+                            }}
+                        >
                             {search.searching || (!search.enabled && records.loading)
                                 ? 'Searching'
                                 : search.error

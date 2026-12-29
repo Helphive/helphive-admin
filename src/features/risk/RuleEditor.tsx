@@ -152,7 +152,9 @@ export default function RuleEditor({ rule, onClose }: { rule: Rule | null; onClo
                             label="Title"
                             value={draft.title}
                             onChange={(e) => set({ title: e.target.value })}
-                            inputProps={{ maxLength: 80 }}
+                            slotProps={{
+                                htmlInput: { maxLength: 80 },
+                            }}
                         />
                         <TextField
                             label="What it catches"
@@ -160,7 +162,9 @@ export default function RuleEditor({ rule, onClose }: { rule: Rule | null; onClo
                             onChange={(e) => set({ explanation: e.target.value })}
                             multiline
                             minRows={2}
-                            inputProps={{ maxLength: 500 }}
+                            slotProps={{
+                                htmlInput: { maxLength: 500 },
+                            }}
                         />
                         <Box>
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
@@ -238,7 +242,6 @@ export default function RuleEditor({ rule, onClose }: { rule: Rule | null; onClo
                                         label={signalInfo(c.signal)?.unit ?? 'Value'}
                                         type="number"
                                         value={Number.isFinite(c.value) ? c.value : ''}
-                                        inputProps={{ min: 0 }}
                                         onChange={(e) =>
                                             set({
                                                 conditions: draft.conditions.map((x, j) =>
@@ -254,6 +257,9 @@ export default function RuleEditor({ rule, onClose }: { rule: Rule | null; onClo
                                                 ),
                                             })
                                         }
+                                        slotProps={{
+                                            htmlInput: { min: 0 },
+                                        }}
                                     />
                                     <IconButton
                                         aria-label="Remove condition"
@@ -295,8 +301,10 @@ export default function RuleEditor({ rule, onClose }: { rule: Rule | null; onClo
                                 label="Weight (points)"
                                 type="number"
                                 value={draft.weight}
-                                inputProps={{ min: 0, max: 100, step: 1 }}
                                 onChange={(e) => set({ weight: Number(e.target.value) })}
+                                slotProps={{
+                                    htmlInput: { min: 0, max: 100, step: 1 },
+                                }}
                             />
                             <TextField
                                 select
@@ -379,7 +387,9 @@ export default function RuleEditor({ rule, onClose }: { rule: Rule | null; onClo
                                 label="From"
                                 value={range.from}
                                 onChange={(e) => setRange({ ...range, from: e.target.value })}
-                                InputLabelProps={{ shrink: true }}
+                                slotProps={{
+                                    inputLabel: { shrink: true },
+                                }}
                             />
                             <TextField
                                 size="small"
@@ -387,7 +397,9 @@ export default function RuleEditor({ rule, onClose }: { rule: Rule | null; onClo
                                 label="To"
                                 value={range.to}
                                 onChange={(e) => setRange({ ...range, to: e.target.value })}
-                                InputLabelProps={{ shrink: true }}
+                                slotProps={{
+                                    inputLabel: { shrink: true },
+                                }}
                             />
                             <Button
                                 variant="outlined"

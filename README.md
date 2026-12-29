@@ -4,7 +4,7 @@ The internal operations console for HelpHive. Today it reviews provider applicat
 overview of onboarding; later phases add analytics, observability, risk, finance and support on the
 same shell.
 
-Built with Vite, React 18, TypeScript (strict), MUI 6, React Router 6, Redux Toolkit with RTK Query,
+Built with Vite, React 19, TypeScript (strict), MUI 9, React Router 8, Redux Toolkit with RTK Query,
 TanStack Table and Apache ECharts. It shares the "Direction B" design system with the customer web
 app (`helphive-web`); the theme and primitives are copied into `src/theme` and `src/components/ui`.
 
@@ -101,7 +101,7 @@ The console's part, checked against the live setup on 2026-11-22:
     | Watch paths     | `*` (every change)                                                                               |
     | Build command   | `VITE_APP_BUILD=$WORKERS_CI_COMMIT_SHA npm run build`                                            |
     | Deploy command  | `npx wrangler deploy`                                                                            |
-    | Build variables | `NODE_VERSION` (22.12.0), `VITE_APP_API_URL`, `SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK` (1) |
+    | Build variables | `NODE_VERSION` (26.15.1), `VITE_APP_API_URL`, `SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK` (1) |
 
     `SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK=1` is needed because `@swc/core` 1.16.13 and later refuses the build
     image's cache folders and fails with "Failed to load native binding". Builds started by hand rather than by a push

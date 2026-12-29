@@ -87,7 +87,9 @@ function NoteRow({
                         minRows={2}
                         fullWidth
                         autoFocus
-                        inputProps={{ maxLength: MAX, 'aria-label': 'Note text' }}
+                        slotProps={{
+                            htmlInput: { maxLength: MAX, 'aria-label': 'Note text' },
+                        }}
                     />
                     {error && (
                         <Alert severity="error" role="alert">
@@ -220,12 +222,14 @@ export default function NotesPanel({
                     minRows={2}
                     fullWidth
                     disabled={!gate.allowed}
-                    inputProps={{ maxLength: MAX, 'aria-label': 'New note' }}
                     helperText={
                         gate.allowed && text.length > MAX - 200
                             ? `${MAX - text.length} characters left`
                             : undefined
                     }
+                    slotProps={{
+                        htmlInput: { maxLength: MAX, 'aria-label': 'New note' },
+                    }}
                 />
                 {error && (
                     <Alert severity="error" role="alert" sx={{ mt: 1 }}>

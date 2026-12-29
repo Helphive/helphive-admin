@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import dayjs from 'dayjs';
 import { Alert, Box, Button, Typography } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import {
     DetailSkeleton,
     EmptyState,

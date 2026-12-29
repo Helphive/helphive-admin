@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Box } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import { EARNING_STATUS, PAYOUT_STATUS, metaFor } from '@/features/ops/model';
 import { MetaPill, Money, PersonCell, RecordLink, Ref } from '@/features/ops/parts';
 import { formatDateTime } from '@/lib/format';

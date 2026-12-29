@@ -1,7 +1,7 @@
 // Small pieces every Operations page uses: record links, person cells, status pills, money,
 // relative times and Stripe dashboard links.
 import type { ReactNode } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Box, Link, Tooltip } from '@mui/material';
 import { StatusPill } from '@/components/ui';
 import { ExternalLinkIcon } from '@/components/ui/icons';

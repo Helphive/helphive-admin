@@ -114,7 +114,13 @@ function SetUp({
                             <Typography variant="subtitle2" component="h3">
                                 Scan this code with your authenticator app
                             </Typography>
-                            <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+                            <Typography
+                                variant="body2"
+                                sx={{
+                                    color: 'text.secondary',
+                                    mb: 1.5,
+                                }}
+                            >
                                 For example 1Password, Google Authenticator or Microsoft
                                 Authenticator.
                             </Typography>
@@ -376,7 +382,13 @@ function CodeDialog({ mode, onClose }: { mode: 'regenerate' | 'disable'; onClose
             ) : (
                 <Box component="form" noValidate onSubmit={submit}>
                     <DialogContent>
-                        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                        <Typography
+                            variant="body2"
+                            sx={{
+                                color: 'text.secondary',
+                                mb: 2,
+                            }}
+                        >
                             {mode === 'regenerate'
                                 ? 'Your current recovery codes stop working and ten new ones are shown once. Enter a code from your authenticator app to continue.'
                                 : 'Signing in will need only your password, on every device. Enter a code from your authenticator app, or a recovery code, to confirm.'}

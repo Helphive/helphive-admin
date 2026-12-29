@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Button } from '@mui/material';
 import { EmptyState } from '@/components/ui';
 import { SecureIcon } from '@/components/ui/icons';

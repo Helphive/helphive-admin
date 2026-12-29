@@ -112,13 +112,15 @@ export default function ReasonDialog({
                         minRows={2}
                         fullWidth
                         required={required}
-                        inputProps={{ maxLength: 1000 }}
                         error={tried && Boolean(reasonError || optionalError)}
                         helperText={
                             tried && (reasonError || optionalError)
                                 ? reasonError || optionalError
                                 : reasonHelp
                         }
+                        slotProps={{
+                            htmlInput: { maxLength: 1000 },
+                        }}
                     />
                 )}
                 {error && (

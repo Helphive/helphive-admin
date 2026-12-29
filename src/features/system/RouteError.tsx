@@ -1,4 +1,4 @@
-import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import { isRouteErrorResponse, useRouteError } from 'react-router';
 import { Box, Button } from '@mui/material';
 import { ErrorState } from '@/components/ui';
 

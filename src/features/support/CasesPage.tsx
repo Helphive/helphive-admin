@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Alert, Box, Button, MenuItem, TextField } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import { ConfirmDialog, EmptyState, PageHeader, StatusPill } from '@/components/ui';
 import { AddIcon, CasesIcon, SearchIcon } from '@/components/ui/icons';
 import {
@@ -139,7 +139,9 @@ function OpenCaseDialog({
                     label="Subject"
                     value={v.subject}
                     onChange={(e) => set({ subject: e.target.value })}
-                    inputProps={{ maxLength: 200 }}
+                    slotProps={{
+                        htmlInput: { maxLength: 200 },
+                    }}
                 />
                 <TextField
                     label="What happened"
@@ -147,7 +149,9 @@ function OpenCaseDialog({
                     onChange={(e) => set({ description: e.target.value })}
                     multiline
                     minRows={3}
-                    inputProps={{ maxLength: 5000 }}
+                    slotProps={{
+                        htmlInput: { maxLength: 5000 },
+                    }}
                 />
                 {error && (
                     <Alert severity="error" role="alert">

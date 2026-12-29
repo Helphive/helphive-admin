@@ -17,7 +17,7 @@ import {
     TextField,
     Typography,
 } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import {
     ConfirmDialog,
     EmptyState,
@@ -363,8 +363,6 @@ export default function NotificationsPage() {
                         <TextField
                             select
                             label="Start from a template"
-                            SelectProps={{ displayEmpty: true }}
-                            InputLabelProps={{ shrink: true }}
                             value={d.templateId}
                             onChange={(e) => {
                                 const t = templates.data?.items.find(
@@ -380,6 +378,10 @@ export default function NotificationsPage() {
                                           }
                                         : { templateId: '' }
                                 );
+                            }}
+                            slotProps={{
+                                select: { displayEmpty: true },
+                                inputLabel: { shrink: true },
                             }}
                         >
                             <MenuItem value="">No template</MenuItem>
@@ -428,14 +430,18 @@ export default function NotificationsPage() {
                                     label="Bookings starting from"
                                     value={d.from}
                                     onChange={(e) => set({ from: e.target.value })}
-                                    InputLabelProps={{ shrink: true }}
+                                    slotProps={{
+                                        inputLabel: { shrink: true },
+                                    }}
                                 />
                                 <TextField
                                     type="date"
                                     label="To (included)"
                                     value={d.to}
                                     onChange={(e) => set({ to: e.target.value })}
-                                    InputLabelProps={{ shrink: true }}
+                                    slotProps={{
+                                        inputLabel: { shrink: true },
+                                    }}
                                 />
                                 <TextField
                                     select
@@ -481,8 +487,10 @@ export default function NotificationsPage() {
                             label="Title"
                             value={d.title}
                             onChange={(e) => set({ title: e.target.value })}
-                            inputProps={{ maxLength: 65 }}
                             helperText={`${d.title.length} of 65`}
+                            slotProps={{
+                                htmlInput: { maxLength: 65 },
+                            }}
                         />
                         <TextField
                             label="Message"
@@ -490,15 +498,19 @@ export default function NotificationsPage() {
                             onChange={(e) => set({ body: e.target.value })}
                             multiline
                             minRows={4}
-                            inputProps={{ maxLength: 1000 }}
                             helperText={`${d.body.length} of 1000`}
+                            slotProps={{
+                                htmlInput: { maxLength: 1000 },
+                            }}
                         />
                         {d.email && (
                             <TextField
                                 label="Email subject (empty: the title)"
                                 value={d.emailSubject}
                                 onChange={(e) => set({ emailSubject: e.target.value })}
-                                inputProps={{ maxLength: 120 }}
+                                slotProps={{
+                                    htmlInput: { maxLength: 120 },
+                                }}
                             />
                         )}
                         <Typography sx={{ fontSize: font.size.sm, color: color.ink600 }}>
@@ -719,7 +731,9 @@ function TemplateNameDialog({
                 onChange={(e) => setName(e.target.value)}
                 fullWidth
                 autoFocus
-                inputProps={{ maxLength: 80 }}
+                slotProps={{
+                    htmlInput: { maxLength: 80 },
+                }}
             />
             {error && (
                 <Alert severity="error" role="alert" sx={{ mt: 2 }}>

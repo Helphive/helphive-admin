@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
+import { Link as RouterLink, useNavigate, useParams } from 'react-router';
 import { Box, Button, Link, MenuItem, TextField } from '@mui/material';
 import { DetailLayout, Timeline, type TimelineItem } from '@/components/detail';
 import { DetailSkeleton, ErrorState, KeyValue, Panel, StatusPill } from '@/components/ui';
@@ -563,9 +563,11 @@ function Notes({ d }: { d: CaseDetail }) {
                         onChange={(e) => setBody(e.target.value)}
                         multiline
                         minRows={2}
-                        inputProps={{ maxLength: 2000 }}
                         error={!!error}
                         helperText={error ?? ' '}
+                        slotProps={{
+                            htmlInput: { maxLength: 2000 },
+                        }}
                     />
                     <Box>
                         <GatedButton
@@ -972,7 +974,9 @@ function RefundDialog({
                     label="Amount (blank for the rest)"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    inputProps={{ inputMode: 'decimal' }}
+                    slotProps={{
+                        htmlInput: { inputMode: 'decimal' },
+                    }}
                 />
             </Box>
         </ReasonDialog>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router';
 import { Box, Button, IconButton, Link, Tooltip } from '@mui/material';
 import { DetailSkeleton, EmptyState, ErrorState, KeyValue, Panel } from '@/components/ui';
 import {

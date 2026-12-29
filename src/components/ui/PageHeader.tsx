@@ -41,7 +41,13 @@ export default function PageHeader({ title, subtitle, actions, badge, media }: P
                         {badge}
                     </Stack>
                     {subtitle && (
-                        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25 }}>
+                        <Typography
+                            variant="body2"
+                            sx={{
+                                color: 'text.secondary',
+                                mt: 0.25,
+                            }}
+                        >
                             {subtitle}
                         </Typography>
                     )}

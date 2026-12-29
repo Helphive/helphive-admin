@@ -4,7 +4,7 @@
 // filters. Unknown or empty-looking parameters are refused with 400 { message, field }, so build
 // query strings with `listQueryString`, which leaves out empty values and the "all" choice.
 import type { SortingState } from '@tanstack/react-table';
-import { resolveRange, type DateRangeValue } from '@/components/data';
+import { resolveRange, type DateRangeValue } from '@/components/data/dateRange';
 
 export interface ListPage<T> {
     items: T[];

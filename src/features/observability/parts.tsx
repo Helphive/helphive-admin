@@ -1,7 +1,7 @@
 // Small pieces the observability pages share: range picker, request-id links, external links,
 // monospace text, stack traces, the requests charts with release marks, and the "no data yet" state.
 import { useMemo, type ReactNode } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Box, Link, Typography } from '@mui/material';
 import { Chart } from '@/components/charts';
 import { SelectFilter } from '@/components/data';
@@ -120,7 +120,12 @@ export function OutLink({
 export function StackTrace({ stack }: { stack: string | null | undefined }) {
     if (!stack) {
         return (
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+                variant="body2"
+                sx={{
+                    color: 'text.secondary',
+                }}
+            >
                 No stack trace was recorded for this occurrence.
             </Typography>
         );
@@ -330,11 +335,13 @@ export function MiniBars({
     return (
         <Box
             component="svg"
-            width={width}
-            height={height}
             viewBox={`0 0 ${width} ${height}`}
             aria-hidden="true"
-            sx={{ display: 'block' }}
+            sx={{
+                width: width,
+                height: height,
+                display: 'block',
+            }}
         >
             {values.map((v, i) => {
                 const h = v ? Math.max(2, (v / max) * height) : 1;

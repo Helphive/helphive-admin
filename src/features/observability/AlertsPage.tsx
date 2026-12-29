@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router';
 import { Box, Button, Switch, Tab, Tabs, Tooltip, Typography } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import { DataTable, FilterBar, SelectFilter } from '@/components/data';
 import { EmptyState, PageHeader, StatusPill } from '@/components/ui';
 import { AddIcon, AlertsIcon } from '@/components/ui/icons';
@@ -158,9 +158,6 @@ function Rules() {
                         <Switch
                             checked={r.enabled}
                             disabled={!gate.allowed || updating.isLoading}
-                            inputProps={{
-                                'aria-label': `${r.enabled ? 'Turn off' : 'Turn on'} ${r.name}`,
-                            }}
                             onClick={(e) => e.stopPropagation()}
                             onChange={async (_e, enabled) => {
                                 try {
@@ -173,6 +170,11 @@ function Rules() {
                                         getErrorMessage(error, 'Could not change the rule.')
                                     );
                                 }
+                            }}
+                            slotProps={{
+                                input: {
+                                    'aria-label': `${r.enabled ? 'Turn off' : 'Turn on'} ${r.name}`,
+                                },
                             }}
                         />
                     );
@@ -250,7 +252,12 @@ function Rules() {
             pagination={{ mode: 'none' }}
             onRowActivate={(r) => navigate(`/observability/alerts/rules/${r.id}`)}
             toolbar={
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                    variant="body2"
+                    sx={{
+                        color: 'text.secondary',
+                    }}
+                >
                     Checked every minute by one API instance. Recipients get an email when an alert
                     fires and when it clears.
                 </Typography>

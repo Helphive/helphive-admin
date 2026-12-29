@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Box, Link, Skeleton, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { Chart } from '@/components/charts';
 import { ErrorBoundary, ErrorState, StatusPill } from '@/components/ui';

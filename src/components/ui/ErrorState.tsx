@@ -75,8 +75,11 @@ export default function ErrorState({
             {message && (
                 <Typography
                     variant="body2"
-                    color="text.secondary"
-                    sx={{ mt: 0.5, maxWidth: '50ch' }}
+                    sx={{
+                        color: 'text.secondary',
+                        mt: 0.5,
+                        maxWidth: '50ch',
+                    }}
                 >
                     {message}
                 </Typography>

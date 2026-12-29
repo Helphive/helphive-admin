@@ -1,4 +1,4 @@
-import { Link as RouterLink, useLocation, useParams } from 'react-router-dom';
+import { Link as RouterLink, useLocation, useParams } from 'react-router';
 import { Box, Button, IconButton, Link, Tooltip, Typography } from '@mui/material';
 import {
     DetailSkeleton,
@@ -87,7 +87,12 @@ function Change({ entry }: { entry: AuditEntry }) {
     const after = flatRecord(s?.after);
     if (!before && !after) {
         return (
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+                variant="body2"
+                sx={{
+                    color: 'text.secondary',
+                }}
+            >
                 This action records no before and after values.
             </Typography>
         );

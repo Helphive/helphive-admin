@@ -1,4 +1,4 @@
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router';
 import { Box, Button, Typography } from '@mui/material';
 import { EmptyState, ErrorState, KeyValue, PageHeader, PageSkeleton, Panel } from '@/components/ui';
 import { KpiRow, KpiTile } from '@/components/data';
@@ -150,7 +150,12 @@ export default function ProviderBalancePage() {
                                 ]}
                             />
                         ) : (
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography
+                                variant="body2"
+                                sx={{
+                                    color: 'text.secondary',
+                                }}
+                            >
                                 No payout yet.
                             </Typography>
                         )}

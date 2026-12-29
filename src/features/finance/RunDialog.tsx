@@ -70,16 +70,20 @@ export default function RunDialog({
                         label="From"
                         value={from}
                         onChange={(e) => setFrom(e.target.value)}
-                        InputLabelProps={{ shrink: true }}
-                        inputProps={{ max: to }}
+                        slotProps={{
+                            htmlInput: { max: to },
+                            inputLabel: { shrink: true },
+                        }}
                     />
                     <TextField
                         type="date"
                         label="To (included)"
                         value={to}
                         onChange={(e) => setTo(e.target.value)}
-                        InputLabelProps={{ shrink: true }}
-                        inputProps={{ max: dayjs().format('YYYY-MM-DD') }}
+                        slotProps={{
+                            htmlInput: { max: dayjs().format('YYYY-MM-DD') },
+                            inputLabel: { shrink: true },
+                        }}
                     />
                 </Box>
                 {problem && (

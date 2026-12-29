@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useLocation, useNavigate } from 'react-router';
 import { Box, Button, Chip, Link, Typography } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import { EmptyState, PageHeader, StatusPill } from '@/components/ui';
 import { AuditIcon, SearchIcon } from '@/components/ui/icons';
 import {

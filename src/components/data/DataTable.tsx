@@ -8,18 +8,28 @@ import {
     type CSSProperties,
 } from 'react';
 import {
+    columnVisibilityFeature,
+    createPaginatedRowModel,
+    createSortedRowModel,
     flexRender,
-    getCoreRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
-    useReactTable,
-    type ColumnDef,
+    rowPaginationFeature,
+    rowSelectionFeature,
+    rowSortingFeature,
+    sortFn_alphanumeric,
+    sortFn_basic,
+    sortFn_datetime,
+    sortFn_text,
+    tableFeatures,
+    useTable,
+    type CellData,
+    type ColumnDef as TanStackColumnDef,
+    type ColumnVisibilityState,
     type PaginationState,
     type Row,
     type RowData,
     type RowSelectionState,
     type SortingState,
-    type VisibilityState,
+    type TableFeatures,
 } from '@tanstack/react-table';
 import {
     Box,
@@ -55,9 +65,33 @@ import { downloadText, toCsv } from '@/lib/csv';
 import { getErrorMessage } from '@/lib/api';
 import { color, font, hairline, radius } from '@/theme/tokens';
 
+const features = tableFeatures({
+    columnVisibilityFeature,
+    rowPaginationFeature,
+    rowSelectionFeature,
+    rowSortingFeature,
+    sortedRowModel: createSortedRowModel(),
+    paginatedRowModel: createPaginatedRowModel(),
+    // The functions the automatic per-column sorting picks from.
+    sortFns: {
+        alphanumeric: sortFn_alphanumeric,
+        basic: sortFn_basic,
+        datetime: sortFn_datetime,
+        text: sortFn_text,
+    },
+});
+
+// Column value types vary per column, so `any` is the honest type here (TanStack's own docs do this).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type ColumnDef<T extends RowData, V extends CellData = any> = TanStackColumnDef<
+    typeof features,
+    T,
+    V
+>;
+
 declare module '@tanstack/react-table' {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    interface ColumnMeta<TData extends RowData, TValue> {
+    interface ColumnMeta<TFeatures extends TableFeatures, TData extends RowData, TValue> {
         /** Plain-text name for the column menu and CSV header when `header` is not a string. */
         label?: string;
         align?: 'left' | 'right' | 'center';
@@ -88,13 +122,11 @@ export type DataTablePagination =
       }
     | { mode: 'none' };
 
-export interface DataTableProps<T> {
+export interface DataTableProps<T extends RowData> {
     /** Accessible name of the table. */
     label: string;
     data: T[];
-    // Column value types vary per column, so `any` is the honest type here (TanStack's own docs do this).
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    columns: ColumnDef<T, any>[];
+    columns: ColumnDef<T>[];
     getRowId: (row: T) => string;
     /** Remembers column visibility and density in this browser under this id. */
     tableId?: string;
@@ -113,7 +145,7 @@ export interface DataTableProps<T> {
     manualSorting?: boolean;
 
     pagination?: DataTablePagination;
-    initialColumnVisibility?: VisibilityState;
+    initialColumnVisibility?: ColumnVisibilityState;
 
     /** Adds a checkbox column. Selected rows go to `selectionActions`. */
     enableSelection?: boolean;
@@ -164,7 +196,7 @@ function columnLabel(def: { header?: unknown; meta?: { label?: string }; id?: st
  * Typed, sortable, pageable table with column visibility, density, row selection, a sticky
  * header, CSV export, keyboard row navigation and loading, empty and error states.
  */
-export default function DataTable<T>({
+export default function DataTable<T extends RowData>({
     label,
     data,
     columns,
@@ -193,7 +225,7 @@ export default function DataTable<T>({
     const prefKey = tableId ? `helphive-admin.table.${tableId}` : undefined;
     const [sortingState, setSortingState] = useState<SortingState>(initialSorting);
     const sorting = sortingProp ?? sortingState;
-    const [visibility, setVisibility] = useState<VisibilityState>(() =>
+    const [visibility, setVisibility] = useState<ColumnVisibilityState>(() =>
         readPref(prefKey && `${prefKey}.columns`, initialColumnVisibility)
     );
     const [density, setDensity] = useState<Density>(() =>
@@ -227,10 +259,12 @@ export default function DataTable<T>({
                 <Checkbox
                     size="small"
                     checked={table.getIsAllRowsSelected()}
-                    indeterminate={table.getIsSomeRowsSelected()}
+                    indeterminate={table.getIsSomeRowsSelected() && !table.getIsAllRowsSelected()}
                     onChange={table.getToggleAllRowsSelectedHandler()}
-                    inputProps={{ 'aria-label': 'Select all rows' }}
                     sx={{ p: 0.5 }}
+                    slotProps={{
+                        input: { 'aria-label': 'Select all rows' },
+                    }}
                 />
             ),
             cell: ({ row }) => (
@@ -239,8 +273,10 @@ export default function DataTable<T>({
                     checked={row.getIsSelected()}
                     onChange={row.getToggleSelectedHandler()}
                     onClick={(e) => e.stopPropagation()}
-                    inputProps={{ 'aria-label': 'Select row', tabIndex: -1 }}
                     sx={{ p: 0.5 }}
+                    slotProps={{
+                        input: { 'aria-label': 'Select row', tabIndex: -1 },
+                    }}
                 />
             ),
         }),
@@ -253,7 +289,8 @@ export default function DataTable<T>({
     );
 
     const server = pagination.mode === 'server' ? pagination : null;
-    const table = useReactTable({
+    const table = useTable({
+        features,
         data,
         columns: allColumns,
         getRowId: (row) => getRowId(row),
@@ -266,6 +303,7 @@ export default function DataTable<T>({
                 : clientPaging,
         },
         enableRowSelection: Boolean(enableSelection),
+        enableRowRangeSelection: false,
         onRowSelectionChange: setRowSelection,
         onColumnVisibilityChange: setVisibility,
         onSortingChange: (updater) => {
@@ -282,11 +320,9 @@ export default function DataTable<T>({
             else setClientPaging(next);
         },
         manualSorting,
-        manualPagination: Boolean(server),
+        // Only client mode slices `data` into pages here.
+        manualPagination: pagination.mode !== 'client',
         rowCount: server?.rowCount,
-        getCoreRowModel: getCoreRowModel(),
-        getSortedRowModel: manualSorting ? undefined : getSortedRowModel(),
-        getPaginationRowModel: pagination.mode === 'client' ? getPaginationRowModel() : undefined,
     });
 
     const rows = table.getRowModel().rows;
@@ -338,7 +374,11 @@ export default function DataTable<T>({
             ?.focus();
     };
 
-    const onRowKeyDown = (e: KeyboardEvent<HTMLTableRowElement>, row: Row<T>, index: number) => {
+    const onRowKeyDown = (
+        e: KeyboardEvent<HTMLTableRowElement>,
+        row: Row<typeof features, T>,
+        index: number
+    ) => {
         if (e.target !== e.currentTarget) return;
         const keys: Record<string, () => void> = {
             ArrowDown: () => focusRow(index + 1),
@@ -365,7 +405,7 @@ export default function DataTable<T>({
     const showSkeleton = loading && !data.length;
     const showError = Boolean(error) && !data.length && !loading;
     const showEmpty = !loading && !error && rows.length === 0;
-    const total = server ? server.rowCount : table.getPrePaginationRowModel().rows.length;
+    const total = server ? server.rowCount : table.getPrePaginatedRowModel().rows.length;
     const pageSizeOptions =
         pagination.mode === 'none' ? [] : (pagination.pageSizeOptions ?? [10, 25, 50, 100]);
 
@@ -594,8 +634,11 @@ export default function DataTable<T>({
                                     {empty ?? (
                                         <Typography
                                             variant="body2"
-                                            color="text.secondary"
-                                            sx={{ py: 4, textAlign: 'center' }}
+                                            sx={{
+                                                color: 'text.secondary',
+                                                py: 4,
+                                                textAlign: 'center',
+                                            }}
                                         >
                                             No rows.
                                         </Typography>
@@ -656,8 +699,8 @@ export default function DataTable<T>({
                 <TablePagination
                     component="div"
                     count={total}
-                    page={table.getState().pagination.pageIndex}
-                    rowsPerPage={table.getState().pagination.pageSize}
+                    page={table.state.pagination.pageIndex}
+                    rowsPerPage={table.state.pagination.pageSize}
                     rowsPerPageOptions={pageSizeOptions}
                     onPageChange={(_, page) => table.setPageIndex(page)}
                     onRowsPerPageChange={(e) => table.setPageSize(Number(e.target.value))}

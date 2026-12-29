@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { Box, Link } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import { DataTable, FilterBar, SelectFilter } from '@/components/data';
 import { EmptyState, PageHeader, StatusPill } from '@/components/ui';
 import { HoldIcon } from '@/components/ui/icons';

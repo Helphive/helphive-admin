@@ -231,51 +231,93 @@ export function createAppTheme(scheme: Scheme): Theme {
                     sizeLarge: { minHeight: 44, padding: '0 20px', fontSize: font.size.md },
                     startIcon: { marginRight: 6, '& > *:nth-of-type(1)': { fontSize: 18 } },
                     endIcon: { marginLeft: 6, '& > *:nth-of-type(1)': { fontSize: 18 } },
+                    // Per-colour styles: variants of each slot, applied by the `color` prop.
                     contained: {
                         '&.Mui-disabled': { backgroundColor: color.line, color: color.ink500 },
+                        variants: [
+                            {
+                                props: { color: 'primary' },
+                                style: {
+                                    backgroundColor: color.brandFill,
+                                    color: color.onBrand,
+                                    '&:hover': { backgroundColor: color.brandFillHover },
+                                },
+                            },
+                            {
+                                props: { color: 'secondary' },
+                                style: {
+                                    backgroundColor: color.inkFill,
+                                    color: color.onInk,
+                                    '&:hover': { backgroundColor: color.ink700 },
+                                },
+                            },
+                            // Status fills: on light they equal MUI's defaults (palette main + its
+                            // hover); on dark the palette mains are light text colours, so the fills
+                            // and hovers are set here.
+                            ...(dark
+                                ? [
+                                      {
+                                          props: { color: 'error' as const },
+                                          style: statusFill(color.redFill),
+                                      },
+                                      {
+                                          props: { color: 'success' as const },
+                                          style: statusFill(color.greenFill),
+                                      },
+                                      {
+                                          props: { color: 'info' as const },
+                                          style: statusFill(color.blueFill),
+                                      },
+                                      {
+                                          props: { color: 'warning' as const },
+                                          style: statusFill(color.amberFill),
+                                      },
+                                  ]
+                                : []),
+                        ],
                     },
-                    containedPrimary: {
-                        backgroundColor: color.brandFill,
-                        color: color.onBrand,
-                        '&:hover': { backgroundColor: color.brandFillHover },
-                    },
-                    containedSecondary: {
-                        backgroundColor: color.inkFill,
-                        color: color.onInk,
-                        '&:hover': { backgroundColor: color.ink700 },
-                    },
-                    // Status fills: on light they equal MUI's defaults (palette main + its hover); on dark
-                    // the palette mains are light text colours, so the fills and hovers are set here.
-                    ...(dark && {
-                        containedError: statusFill(color.redFill),
-                        containedSuccess: statusFill(color.greenFill),
-                        containedInfo: statusFill(color.blueFill),
-                        containedWarning: statusFill(color.amberFill),
-                    }),
                     outlined: {
                         backgroundColor: color.surface,
                         '&.Mui-disabled': { borderColor: color.line, color: color.ink300 },
+                        variants: [
+                            {
+                                props: ({ ownerState }) =>
+                                    ownerState.color === 'primary' ||
+                                    ownerState.color === 'inherit',
+                                style: {
+                                    borderColor: color.lineStrong,
+                                    color: color.ink900,
+                                    '&:hover': {
+                                        borderColor: color.ink300,
+                                        backgroundColor: subtleHover,
+                                    },
+                                },
+                            },
+                            {
+                                props: { color: 'secondary' },
+                                style: {
+                                    borderColor: color.ink900,
+                                    color: color.ink900,
+                                    '&:hover': { backgroundColor: subtleHover },
+                                },
+                            },
+                        ],
                     },
-                    outlinedPrimary: {
-                        borderColor: color.lineStrong,
-                        color: color.ink900,
-                        '&:hover': { borderColor: color.ink300, backgroundColor: subtleHover },
+                    text: {
+                        variants: [
+                            {
+                                props: { color: 'primary' },
+                                style: {
+                                    color: color.ink700,
+                                    '&:hover': { backgroundColor: hoverFill, color: color.ink900 },
+                                },
+                            },
+                            {
+                                props: { color: 'inherit' },
+                                style: { '&:hover': { backgroundColor: hoverFill } },
+                            },
+                        ],
                     },
-                    outlinedInherit: {
-                        borderColor: color.lineStrong,
-                        color: color.ink900,
-                        '&:hover': { borderColor: color.ink300, backgroundColor: subtleHover },
-                    },
-                    outlinedSecondary: {
-                        borderColor: color.ink900,
-                        color: color.ink900,
-                        '&:hover': { backgroundColor: subtleHover },
-                    },
-                    textPrimary: {
-                        color: color.ink700,
-                        '&:hover': { backgroundColor: hoverFill, color: color.ink900 },
-                    },
-                    textInherit: { '&:hover': { backgroundColor: hoverFill } },
                 },
             },
             MuiIconButton: {
@@ -388,8 +430,13 @@ export function createAppTheme(scheme: Scheme): Theme {
                         height: 20,
                         padding: '9px 12px',
                         '&.Mui-disabled': { WebkitTextFillColor: color.ink600 },
+                        variants: [
+                            {
+                                props: { size: 'small' },
+                                style: { padding: '6px 10px', fontSize: font.size.sm },
+                            },
+                        ],
                     },
-                    inputSizeSmall: { padding: '6px 10px', fontSize: font.size.sm },
                     multiline: { padding: '9px 12px' },
                     adornedStart: { paddingLeft: 12 },
                     adornedEnd: { paddingRight: 6 },
@@ -540,14 +587,14 @@ export function createAppTheme(scheme: Scheme): Theme {
             MuiTabs: {
                 defaultProps: {
                     slots: {
-                        StartScrollButtonIcon: ChevronLeftIcon,
-                        EndScrollButtonIcon: ChevronRightIcon,
+                        startScrollButtonIcon: ChevronLeftIcon,
+                        endScrollButtonIcon: ChevronRightIcon,
                     },
                 },
                 styleOverrides: {
                     root: { minHeight: 40 },
                     indicator: { height: 2, borderRadius: 0, backgroundColor: color.ink900 },
-                    flexContainer: { gap: 4 },
+                    list: { gap: 4 },
                 },
             },
             MuiTab: {
@@ -614,8 +661,18 @@ export function createAppTheme(scheme: Scheme): Theme {
             },
             MuiDrawer: {
                 styleOverrides: {
-                    paper: { border: 0, borderRadius: 0 },
-                    paperAnchorDockedLeft: { borderRight: hairline },
+                    paper: {
+                        border: 0,
+                        borderRadius: 0,
+                        variants: [
+                            {
+                                props: ({ ownerState }) =>
+                                    ownerState.anchor === 'left' &&
+                                    ownerState.variant !== 'temporary',
+                                style: { borderRight: hairline },
+                            },
+                        ],
+                    },
                     modal: {
                         '& .MuiDrawer-paper': {
                             boxShadow: shadow.float,
@@ -807,29 +864,45 @@ export function createAppTheme(scheme: Scheme): Theme {
                         '& .MuiAlert-message': { padding: '1px 0' },
                         '& .MuiAlert-action': { padding: '0 0 0 12px', marginRight: -4 },
                     },
-                    standardSuccess: {
-                        backgroundColor: color.green50,
-                        color: color.green700,
-                        border: `1px solid ${color.green200}`,
-                        '& .MuiAlert-icon': { color: color.green700 },
-                    },
-                    standardInfo: {
-                        backgroundColor: color.blue50,
-                        color: color.blue700,
-                        border: `1px solid ${color.blue200}`,
-                        '& .MuiAlert-icon': { color: color.blue700 },
-                    },
-                    standardWarning: {
-                        backgroundColor: color.amber50,
-                        color: color.amber700,
-                        border: `1px solid ${color.amber200}`,
-                        '& .MuiAlert-icon': { color: color.amber700 },
-                    },
-                    standardError: {
-                        backgroundColor: color.red50,
-                        color: color.red700,
-                        border: `1px solid ${color.red200}`,
-                        '& .MuiAlert-icon': { color: color.red700 },
+                    standard: {
+                        variants: [
+                            {
+                                props: { severity: 'success' },
+                                style: {
+                                    backgroundColor: color.green50,
+                                    color: color.green700,
+                                    border: `1px solid ${color.green200}`,
+                                    '& .MuiAlert-icon': { color: color.green700 },
+                                },
+                            },
+                            {
+                                props: { severity: 'info' },
+                                style: {
+                                    backgroundColor: color.blue50,
+                                    color: color.blue700,
+                                    border: `1px solid ${color.blue200}`,
+                                    '& .MuiAlert-icon': { color: color.blue700 },
+                                },
+                            },
+                            {
+                                props: { severity: 'warning' },
+                                style: {
+                                    backgroundColor: color.amber50,
+                                    color: color.amber700,
+                                    border: `1px solid ${color.amber200}`,
+                                    '& .MuiAlert-icon': { color: color.amber700 },
+                                },
+                            },
+                            {
+                                props: { severity: 'error' },
+                                style: {
+                                    backgroundColor: color.red50,
+                                    color: color.red700,
+                                    border: `1px solid ${color.red200}`,
+                                    '& .MuiAlert-icon': { color: color.red700 },
+                                },
+                            },
+                        ],
                     },
                     // Filled alerts are toasts: ink surface, tinted icon.
                     filled: {
@@ -843,11 +916,18 @@ export function createAppTheme(scheme: Scheme): Theme {
                         '& .MuiAlert-action .MuiIconButton-root:hover': {
                             backgroundColor: wash(toastText, 0.08),
                         },
+                        variants: (
+                            [
+                                ['success', color.green500],
+                                ['info', color.blue500],
+                                ['warning', color.amber500],
+                                ['error', color.red500],
+                            ] as const
+                        ).map(([severity, tint]) => ({
+                            props: { severity },
+                            style: { '& .MuiAlert-icon': { color: tint } },
+                        })),
                     },
-                    filledSuccess: { '& .MuiAlert-icon': { color: color.green500 } },
-                    filledInfo: { '& .MuiAlert-icon': { color: color.blue500 } },
-                    filledWarning: { '& .MuiAlert-icon': { color: color.amber500 } },
-                    filledError: { '& .MuiAlert-icon': { color: color.red500 } },
                 },
             },
             MuiAlertTitle: {
@@ -918,8 +998,12 @@ export function createAppTheme(scheme: Scheme): Theme {
                     clickable: {
                         '&:hover': { borderColor: color.ink300, backgroundColor: subtleHover },
                     },
-                    icon: { fontSize: 16, color: 'inherit', marginLeft: 8 },
-                    iconSmall: { fontSize: 14 },
+                    icon: {
+                        fontSize: 16,
+                        color: 'inherit',
+                        marginLeft: 8,
+                        variants: [{ props: { size: 'small' }, style: { fontSize: 14 } }],
+                    },
                     deleteIcon: {
                         fontSize: 16,
                         color: color.ink500,

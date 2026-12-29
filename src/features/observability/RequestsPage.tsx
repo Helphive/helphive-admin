@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Box, Typography } from '@mui/material';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { ColumnDef } from '@/components/data';
 import { DataTable, FilterBar, KpiRow, KpiTile, SearchField } from '@/components/data';
 import { EmptyState, PageHeader, Panel } from '@/components/ui';
 import { RequestsIcon } from '@/components/ui/icons';
@@ -87,7 +87,13 @@ function Ranked({
                     ))}
                 </Box>
             ) : (
-                <Typography variant="body2" color="text.secondary" sx={{ p: 2.5 }}>
+                <Typography
+                    variant="body2"
+                    sx={{
+                        color: 'text.secondary',
+                        p: 2.5,
+                    }}
+                >
                     Nothing to show for this range.
                 </Typography>
             )}

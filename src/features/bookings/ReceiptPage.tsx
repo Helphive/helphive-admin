@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router';
 import {
     Alert,
     Box,
@@ -415,7 +415,12 @@ export default function ReceiptPage() {
                     <Typography variant="h3" component="h1">
                         Receipt {d.booking.reference}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography
+                        variant="body2"
+                        sx={{
+                            color: 'text.secondary',
+                        }}
+                    >
                         The customer and the provider see different figures; choose a copy, then
                         print it or save it as a PDF from the print dialog.
                     </Typography>
